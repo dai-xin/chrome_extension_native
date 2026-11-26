@@ -1,0 +1,9 @@
+﻿{
+  "name": "com.bank.gwq.native",
+  "description": "Bank GWQ Native Messaging Host",
+  "path": "G:\\柜外清脚本\\柜外清脚本7hhf\\chrome_extension_native\\native_host\\gwq_native_host.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://gdcojmniogkodfpnodkfmndjolchefom/"
+  ]
+}

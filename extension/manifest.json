@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "柜外清设备通信助手 (Native Messaging)",
+  "version": "1.0.0",
+  "description": "通过 Chrome Native Messaging 彻底无视端口与跨域，稳定与本地柜外清硬件服务通讯",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvwM4ixflsQegN7vNNTzduBz3A3LVzKTIVPYhXbdELudv1pSDQZzsOUiX0y5rXUlFUdpiNH4By9gbSXXoeKwCtcb/gvoGsdl1rC8B9bApiEIZbRU6Spa+oTXTUL5lJU6+prsaYQ6kc8Jdmbdod58TjAkrhOZ8tmnNLPEXLtx0MPnsTwvJD//16vA1F3v1Zb9r6J6vA6+Ux7LxkSzq2NPLzF9VISXfxWRCt/AtKiwPB4qNw7LTXFDMLBfyTtI4GC68TddOOsoZPq8YLidiV3TgusGn/O9/EKc+UJKVJIM5oQR3XqsVSOv9GSB8tSGEUsgp//dgoQSf9iVFAxrinjV9awIDAQAB",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "externally_connectable": {
+    "matches": [
+      "*://localhost/*",
+      "*://127.0.0.1/*",
+      "https://*/*",
+      "http://*/*"
+    ]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "柜外清设备通信助手"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
